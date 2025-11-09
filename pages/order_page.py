@@ -1,6 +1,6 @@
 import allure
 from locators.order_locators import NAME_INPUT, SURNAME_INPUT, ADDRESS_INPUT, METRO_STATION_INPUT, PHONE_INPUT, \
-    BUTTON_NEXT, RENT_DATE_FIELD, RENT_PERIOD_DROPDOWN, RENT_COMMENT_COURIER, \
+    BUTTON_NEXT, RENT_DATE_FIELD, RENT_PERIOD_DROPDOWN, RENT_TIME,  RENT_COMMENT_COURIER, \
     RENT_BUTTON_ORDER, BUTTON_YES, WINDOW_ORDER_PLACED
 from pages.base_page import BasePage
 
@@ -47,6 +47,11 @@ class ScooterOrderPage(BasePage):
     def rent_period_dropdawn_input(self, rent_period_dropdawn):
         self.click_element(RENT_PERIOD_DROPDOWN)
         self.click_element(rent_period_dropdawn)
+
+    @allure.step('Выбрать дату доставки самоката')
+    def set_rental_period(self, rent_period):
+        self.click_to_element(RENT_TIME)
+        self.click_to_element(rent_period)
 
     @allure.step('Выбрать "Цвет самоката"')
     def color_input(self, color):

@@ -1,6 +1,7 @@
  #Проверка логотипов
 
 import allure
+import pytest
 
 from url import SCOOTER_ORDER_URL, YA_DZEN_URL
 from pages.home_page import ScooterHomePage  

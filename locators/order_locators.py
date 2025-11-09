@@ -1,5 +1,5 @@
 from selenium.webdriver.common.by import By
-from data import create_metro_station, create_date
+from data import create_metro_station, create_date, create_rent_period
 
 #Кнопка "Заказать" вверху страницы
 BUTTON_ORDER_TOP = (By.XPATH, './/button[@class="Button_Button__ra12g"]')
@@ -29,10 +29,8 @@ RENT_DATE_FIELD = (By.XPATH, "//input[@placeholder='* Когда привезт�
 RENT_CHOICE_DATE = (By.CSS_SELECTOR, f".react-datepicker__day--{create_date()}")
 #Поле ввода "Срок аренды"
 RENT_PERIOD_DROPDOWN = (By.XPATH, "//div[text()='* Срок аренды']")
-#Выбор 1 суток аренды
-RENT_PERIOD_ONE_DAY = (By.XPATH, ".//div[text()='сутки']")
-#Выбор 7 суток аренды
-RENT_PERIOD_SEVEN_DAYS = (By.XPATH, ".//div[text()='семеро суток']")
+#Выбор срока аренды
+RENT_TIME = [By.XPATH, f"//div[@class='Dropdown-menu']/div[{create_rent_period()}]"]
 #Чек-бокс "Черный жемчуг"
 RENT_BLACK_SCOOTER = (By.ID, "black")
 #Чек-бокс "Серая безысходность"

@@ -1,7 +1,7 @@
 import allure
 import pytest
-from data import create_name, create_surname, create_adress, create_random_phone, create_comment_courier
-from locators.order_locators import METRO_STATION_LIST, RENT_CHOICE_DATE, RENT_PERIOD_ONE_DAY, RENT_BLACK_SCOOTER, RENT_PERIOD_SEVEN_DAYS, RENT_GREY_SCOOTER
+from data import create_name, create_surname, create_address, create_random_phone, create_comment_courier
+from locators.order_locators import METRO_STATION_LIST, RENT_CHOICE_DATE, RENT_TIME, RENT_BLACK_SCOOTER, RENT_GREY_SCOOTER
 from pages.home_page import ScooterHomePage
 from pages.order_page import ScooterOrderPage
 
@@ -11,8 +11,8 @@ class TestScooterOrderPage:
 #Тест-кейс с нажатием кнопки "Заказать" вверху страницы
     @allure.title('Заказать самокат через кнопку "Заказать" вверху страницы')
     @pytest.mark.parametrize('name, surname, address, metro_station, phone, delivery_date, rent_period_dropdawn, color, comment_curier',
-        [[create_name(), create_surname(), create_adress(), METRO_STATION_LIST, create_random_phone(), 
-             RENT_CHOICE_DATE, RENT_PERIOD_ONE_DAY, RENT_BLACK_SCOOTER, create_comment_courier()]]
+        [[create_name(), create_surname(), create_address(), METRO_STATION_LIST, create_random_phone(), 
+             RENT_CHOICE_DATE, RENT_TIME, RENT_BLACK_SCOOTER, create_comment_courier()]]
     )
     
     def test_button_order_top(self, firefox_driver, name, surname, address, metro_station, phone, delivery_date,
@@ -44,9 +44,9 @@ class TestScooterOrderPage:
 
 #Тест-кейс с нажатием кнопки "Заказать" внизу страницы
     @allure.title('Заказать самокат через кнопку "Заказать" внизу страницы')
-    @pytest.mark.parametrize('name, surname, address, metro_station, phone, delivery_date, rerent_period_dropdawnntal_period, color, comment_curier',
-        [[create_name(), create_surname(), create_adress(), METRO_STATION_LIST, create_random_phone(),
-          RENT_CHOICE_DATE, RENT_PERIOD_SEVEN_DAYS, RENT_GREY_SCOOTER, create_comment_courier()]]
+    @pytest.mark.parametrize('name, surname, address, metro_station, phone, delivery_date, rent_period_dropdawn, color, comment_curier',
+        [[create_name(), create_surname(), create_address(), METRO_STATION_LIST, create_random_phone(),
+          RENT_CHOICE_DATE, RENT_TIME, RENT_GREY_SCOOTER, create_comment_courier()]]
     )
 
     def test_buttom_order_bottom(self, firefox_driver, name, surname, address, metro_station, phone, delivery_date,

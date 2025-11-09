@@ -10,8 +10,8 @@ def create_name():
 def create_surname():
     return faker.last_name()
 #Создать адрес
-def create_adress():
-    return faker.adress()
+def create_address():
+    return faker.address()
 #Выбор станции метро
 def create_metro_station():
     return r.randint(1, 10)
@@ -20,7 +20,7 @@ def create_random_phone():
     return r.randint(1,99999999999)
 #Выбор даты
 def create_date():
-    random_date = faker.date_between('2025-11-12', '2025-12-31')
+    random_date = faker.date_between(start_date='today', end_date='+30y')
     return random_date
 #Выбор срока аренды
 def create_rent_period():
